@@ -1,0 +1,29 @@
+---
+date: 2026-12-08
+topic: "Asymmetric Clipping in Policy Optimization"
+presenter: "Sergey Poltorak"
+slides: "slides/asymmetric-clipping.pdf"
+primary_paper: "author2026clipping"
+tags: [attention, transformer, flash-attention]
+---
+
+# Asymmetric Clipping in Policy Optimization
+
+**Slides:** [asymmetric-clipping.pdf](slides/asymmetric-clipping.pdf) | **Primary papers:** [Stabilizing Group Policy Updates](https://arxiv.org/abs/2601.00001) (`author2026clipping`)
+
+## Talk Summary
+Main claim, key equations, and experimental takeaways from the 30-minute presentation.
+
+## Sources
+- **[paper | background]** [Proximal Policy Optimization](https://arxiv.org/abs/1707.06347) (`schulman2017ppo`) — Baseline symmetric clipping objective that this paper relaxes.
+- **[docs | implementation]** [TRL GRPOTrainer Documentation](https://huggingface.co/docs/trl/grpo_trainer) — Shows default `epsilon_high` and `epsilon_low` parameters.
+- **[blog | background]** [Policy Gradient Algorithms](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/) — Clean derivation of importance sampling ratios used in slide 4.
+- **[post | critique]** [Failure Modes of Upper Clip Bounds](https://example.org/posts/clip-bounds) — Reports entropy collapse when the upper bound exceeds 0.3 on long rollouts.
+- **[code | implementation]** [Reference Implementation](https://github.com/org/repo) — Kernel-fused loss in `src/loss.py`; matches Eq. 6.
+- **[paper | background]** [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) — IO-aware exact attention using tiling to minimize HBM reads/writes.
+- **[paper | background]** [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) — Exact attention maximizing Tensor Core utilization by cutting shared-memory syncs and non-matmul FLOPs.
+- **[paper | background]** [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608) — Asynchronous attention for Hopper GPUs using warp-specialization, interleaved matmul-softmax, and low-error FP8 quantization.
+- **[paper | background]** [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling] — Blackwell-optimized attention using asynchronous 2-CTA MMA, tensor memory, and emulated exponentials.
+
+## Seminar Discussion & Q&A
+
